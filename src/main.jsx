@@ -10,7 +10,8 @@ import About from './components/About/About.jsx'
 import Contact from './components/Contact/Contact.jsx'
 import User from './components/User/User.jsx'
 import Github, { githubInfoLoader } from './components/Github/Github.jsx'
-
+import Login from './components/Login/Login.jsx'
+import Signup from './components/Signup/Signup.jsx';
 // const router = createBrowserRouter([
 //   {
 //     path: '/',
@@ -38,15 +39,20 @@ const router = createBrowserRouter(
       <Route path='' element={<Home />} />
       <Route path='about' element={<About />} />
       <Route path='contact' element={<Contact />} />
+      <Route path='login' element={<Login />} />
+      <Route path='signup' element={<Signup />} /> {/* ✅ Correctly placed */}
+
       <Route path='user/:userid' element={<User />} />
       <Route 
-      loader={githubInfoLoader}
-      path='github' 
-      element={<Github />}
-       />
+        loader={githubInfoLoader}
+        path='github' 
+        element={<Github />}
+      />
     </Route>
   )
-)
+);
+
+
 createRoot(document.getElementById('root')).render(
     <StrictMode>
     <RouterProvider router={router} />
